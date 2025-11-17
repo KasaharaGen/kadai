@@ -1,0 +1,151 @@
+:root{
+  --bg: #f6f7fb;         /* 明るい背景 */
+  --fg: #111;            /* 文字を黒系に */
+  --muted: #444;         /* 補助文字 */
+  --accent: #2b6eff;     /* 強調色1 */
+  --accent2:#a05cff;     /* 強調色2 */
+  --border: #c5c9d3;     /* 枠線を薄く */
+  --card: #b29dc5;       /* カード背景（白） */
+}
+
+*{ box-sizing: border-box; }
+
+html,body{
+  margin:0; padding:0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Noto Sans JP, sans-serif;
+  height: 100%;
+}
+
+
+.container{
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 24px;
+  min-height: 100dvh;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  gap: 24px;
+}
+
+
+.header{
+  background: none;
+  border: none;
+  text-align: center;
+  margin-top: 80px;      
+}
+
+h1{ 
+  margin:0 0 12px; 
+  font-size: clamp(40px, 6vw, 64px);  /* ★ タイトルを大きく */
+  font-weight: 900;
+  letter-spacing: 0.02em;
+}
+
+.hint{ 
+  color: var(--muted); 
+  font-size: 15px; 
+  margin: 8px 0 0; 
+}
+
+
+code{ 
+  background: transparent; 
+  border: none; 
+  padding: 0;
+  font-weight: 600;
+  color: var(--accent2);
+}
+
+
+.stage{
+  display: grid;
+  place-items: center;
+  min-height: calc(100vh - 240px);
+  padding-bottom: 200px;
+}
+
+.card{
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 24px;
+  display: grid; gap: 20px;
+  box-shadow: 0 8px 30px rgba(0,0,0,.08);
+}
+
+
+.dice-wrap{
+  display:flex; 
+  gap: 40px;                
+  justify-content:center; 
+  align-items: center;
+}
+
+.die{ 
+  width: 150px; 
+  height: 150px; 
+  perspective: 400px; 
+  position: relative; 
+}
+
+.pip-area{
+  width: 100%; height: 100%;
+  background: #fff; color: #111; border-radius: 24px;
+  display:grid; place-items:center;
+  position: absolute; inset: 0; transform-style: preserve-3d;
+  box-shadow: 0 6px 16px rgba(0,0,0,.15);
+}
+
+.pip{ 
+  width: 18px; 
+  height:18px; 
+  background:#111; 
+  border-radius:50%; 
+  position:absolute; 
+}
+
+.die.rolling .pip-area{
+  animation: wobble .6s ease infinite, flicker .1s linear infinite;
+}
+
+@keyframes wobble{
+  0%{ transform: rotateX(0deg) rotateY(0deg) rotateZ(0deg); }
+  25%{ transform: rotateX(18deg) rotateY(-10deg) rotateZ(4deg); }
+  50%{ transform: rotateX(-10deg) rotateY(16deg) rotateZ(-6deg); }
+  75%{ transform: rotateX(8deg) rotateY(-6deg) rotateZ(3deg); }
+  100%{ transform: rotateX(0deg) rotateY(0deg) rotateZ(0deg); }
+}
+@keyframes flicker{
+  0%,100%{ box-shadow: 0 6px 16px rgba(0,0,0,.15); }
+  50%{    box-shadow: 0 10px 22px rgba(0,0,0,.2); }
+}
+
+
+.result-row{
+  display:grid; grid-template-columns: 1fr auto; align-items:center; gap:10px;
+  font-weight:700;
+  text-align:center;
+}
+.role{ font-size: 22px; justify-self: center; }
+
+
+.controls{ display:flex; gap:12px; justify-content:center; }
+.btn{
+  padding: 12px 20px;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  background: #ffffff;
+  color: var(--fg);
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform .08s ease, filter .2s ease, opacity .2s ease;
+  font-size: 16px;
+  box-shadow: 0 2px 6px rgba(0,0,0,.1);
+}
+.btn:hover{ filter: brightness(1.05); }
+.btn:active{ transform: translateY(1px); }
+.btn-primary{ background: linear-gradient(90deg, var(--accent), var(--accent2)); color: #fff;  }
+.btn-ghost{ background:linear-gradient(90deg, var(--accent), var(--accent2)) ; color: #fff; }
